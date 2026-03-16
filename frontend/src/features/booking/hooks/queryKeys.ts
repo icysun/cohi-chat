@@ -1,6 +1,7 @@
 export const bookingKeys = {
     myBookingsAll: () => ['my-bookings'] as const,
     myBookings: (page?: number, pageSize?: number) => ['my-bookings', page, pageSize] as const,
+    allMyBookings: (page?: number, pageSize?: number) => ['all-my-bookings', page, pageSize] as const,
     booking: (id: number) => ['booking', id] as const,
     noShowHistory: (hostId: string) => ['noshow-history', hostId] as const,
 };
