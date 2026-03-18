@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query';
 import { getBooking, getMyBookings, getAllMyBookings, uploadBookingFileWithPresignedUrl, deleteBookingFile } from '../api';
 import type { IBookingDetail, IBookingFile, IPaginatedBookingDetail, IPaginatedBookingWithRole } from '../types';
 import { bookingKeys } from './queryKeys';
@@ -22,6 +22,7 @@ export function useBooking(id: number | null) {
         queryKey: bookingKeys.booking(id ?? 0),
         queryFn: () => getBooking(id!),
         enabled: id !== null,
+        placeholderData: keepPreviousData,
     });
 }
 
